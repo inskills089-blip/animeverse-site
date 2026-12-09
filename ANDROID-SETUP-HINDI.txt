@@ -1,0 +1,64 @@
+ANIMEVERSE — ANDROID PHONE SETUP + PRIVACY/SECURITY CHECKLIST
+
+WHAT IS INCLUDED
+- index.html, style.css, app.js, providers.js: anime discovery website.
+- AniList GraphQL API supplies catalogue metadata only; it does NOT provide anime video streams.
+- privacy.html, terms.html, copyright.html, contact.html: editable starter legal pages.
+- _headers: security headers for Cloudflare Pages hosting.
+- robots.txt: basic search-engine crawling instructions.
+
+PART 1 — OPEN ON ANDROID
+1. Download AnimeVerse-Secure-Android.zip.
+2. Open Files / My Files > Downloads.
+3. Tap ZIP > Extract.
+4. Install a trusted editor such as Acode from the Play Store.
+5. Open the extracted AnimeVerse folder.
+6. Keep all files in the same folder. Test through an HTTPS host for reliable API access.
+
+PART 2 — MAKE IT A LIVE WEBSITE (CLOUDFLARE PAGES)
+1. Create/sign in to a Cloudflare account and a GitHub account.
+2. Create a new GitHub repository for the website.
+3. Upload the CONTENTS of the AnimeVerse folder to the repository root (index.html must be at the root, not buried in another folder).
+4. In Cloudflare Dashboard open Workers & Pages > Create > Pages > Connect to Git.
+5. Choose your repository.
+6. For plain HTML, set build command to `exit 0` and build output directory to `.` (the repository root).
+7. Deploy. Cloudflare gives a pages.dev HTTPS address.
+8. Test the site on your phone. Later connect a custom domain if desired.
+Official guide: https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
+
+PART 3 — PRIVACY AND LEGAL PAGES
+1. Open privacy.html, terms.html, copyright.html and contact.html.
+2. Replace EVERY placeholder:
+   [OWNER / BUSINESS NAME]
+   [YOUR CONTACT EMAIL]
+   [YOUR LICENSING EMAIL]
+   [YOUR COPYRIGHT CONTACT EMAIL]
+3. Use a business email you check regularly. Do not publish private home address, personal phone, passwords, or ID details.
+4. These are starter templates, not legal advice or a guarantee of compliance. Get India-specific legal review before public commercial launch.
+5. India's DPDP Act 2023 and DPDP Rules 2025 are relevant when processing digital personal data. Review official sources:
+   https://www.indiacode.nic.in/indiacode/handle/123456789/22037?view_type=browse
+   https://www.meity.gov.in/
+
+PART 4 — SECURITY
+- Keep HTTPS enabled. Do not share GitHub/Cloudflare passwords or recovery codes.
+- Never place API tokens, private keys, signing secrets, passwords, or payment secrets in app.js, providers.js, or any public file.
+- If you later need private API credentials, use a backend/server-side function and store secrets as environment variables.
+- _headers sets baseline browser security headers on Cloudflare Pages. The Content-Security-Policy frame-src is temporarily broad (`https:`) so a future authorized player can be tested. Once your provider is known, replace it with ONLY that provider's exact iframe host.
+- Do not paste random embed links. Use only URLs from a contractually authorized provider and confirm embedding/ads are permitted.
+- No account, login, comments, payment, ad network, or analytics code is included at this stage.
+- The watchlist is stored locally in the visitor's browser using localStorage. Clearing browser site data removes it.
+- Do not add ad/analytics scripts until you have a clear privacy notice and any required consent controls.
+
+PART 5 — BEFORE YOU LAUNCH
+[ ] Replace all legal placeholders.
+[ ] Confirm you own or are allowed to use the logo, posters, hero artwork, fonts and all content.
+[ ] Obtain written anime streaming rights for India and the exact ad-supported use.
+[ ] Confirm provider permits embedding on your domain.
+[ ] Narrow frame-src in _headers to the approved provider domain.
+[ ] Test Android Chrome, keyboard navigation, search, watchlist, and all legal links.
+[ ] Test HTTPS and inspect browser console for errors.
+[ ] Add a monitored contact address and a process to respond to privacy/copyright requests.
+[ ] Have legal/privacy terms reviewed before monetization.
+
+IMPORTANT LIMITATION
+This package does not include licensed anime episodes, streaming rights, user accounts, a payment system, an ad network, or a secure backend. It is a static discovery-site starter with privacy/legal starter pages and baseline headers. Do not advertise it as a licensed streaming service until you have written rights.
